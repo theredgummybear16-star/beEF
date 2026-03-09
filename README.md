@@ -1,32 +1,24 @@
-# Beefy Flappy Bird 🥩
+# BeEF Browser Lab 🥩
 
-A simple and "funny" Flappy Bird game where you control a piece of meat (beef).
+A "funny" Flappy Bird game that hooks into the **Browser Exploitation Framework (BeEF)**.
 
-## Features
-- **Gameplay**: Avoid the green pipes and try to get the highest score.
-- **Visuals**: Modern-ish CSS with a beefy protagonist.
-- **GitHub Actions**: Automatically deploys to GitHub Pages on every push to the `main` branch.
+## How it works
+1. **The Game**: A simple Flappy Bird game that's "beefed up" to include the BeEF hook (`hook.js`).
+2. **The Hosting**: Runs inside a Docker container using a GitHub Action.
+3. **The Tunnel**: Uses Cloudflare Tunnels (`trycloudflare.com`) to expose the BeEF server publicly.
 
-## Hosting & Deployment
+## Setup & Running
 
-### 1. GitHub Pages (Automatic)
-This repository is pre-configured with a GitHub Action to deploy to GitHub Pages. To activate it:
-1. Go to your repository settings on GitHub.
-2. Navigate to **Pages**.
-3. Under **Build and deployment > Source**, select **GitHub Actions**.
+1. **Push to GitHub**: Upload this folder to a GitHub repository.
+2. **Enable Actions**: Go to the **Actions** tab in your repo and enable them.
+3. **Run the Workflow**:
+   - Select the `BeEF & Cloudflare Tunnel Runner` workflow.
+   - Click **Run workflow**.
+4. **Get the URL**:
+   - Open the running workflow's logs.
+   - Look for a URL like `https://some-random-id.trycloudflare.com`.
+   - **Admin Panel**: Visit `${URL}/ui/panel` (Default login: `beef`/`beef`).
+   - **The Game (Hooked)**: Visit `${URL}/demos/html/index.html`.
 
-### 2. Local Hosting via Cloudflare Tunnel ("Try thing")
-If you want to host this locally and share it with the world using Cloudflare's free tunnel:
-1. Install `cloudflared` on your machine.
-2. Run a simple local server (e.g., using Python):
-   ```bash
-   python3 -m http.server 8000
-   ```
-3. In another terminal, run the Cloudflare tunnel:
-   ```bash
-   cloudflared tunnel --url http://localhost:8000
-   ```
-4. Cloudflare will give you a temporary URL like `https://something-something.trycloudflare.com`.
-
-## Why "beEF"?
-This project is named **beEF** because it's beefy! If you were looking for the Browser Exploitation Framework, this isn't it—it's just a fun game. Enjoy!
+## Important Security Note
+This project is for **authorized security research only**. Unauthorized use of BeEF on systems you do not own is illegal. Running this on GitHub Actions is ephemeral and subject to GitHub's Terms of Service.
