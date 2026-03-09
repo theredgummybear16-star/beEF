@@ -22,3 +22,4 @@ A "funny" Flappy Bird game that hooks into the **Browser Exploitation Framework 
 
 ## Important Security Note
 This project is for **authorized security research only**. Unauthorized use of BeEF on systems you do not own is illegal. Running this on GitHub Actions is ephemeral and subject to GitHub's Terms of Service.
+# beEF
